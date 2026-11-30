@@ -113,6 +113,18 @@ Neither script contacts a real Argo CD instance.
 
 Details: [ARCHITECTURE.md](ARCHITECTURE.md#limitations).
 
+## Support
+
+- Questions, bugs and feature requests:
+  [GitHub Issues](https://github.com/juanhcode/argocd-gitops-engineering/issues)
+- Security vulnerabilities: private reporting as described in [SECURITY.md](SECURITY.md)
+- Maintainer: [@juanhcode](https://github.com/juanhcode)
+
+## Privacy
+
+The Power collects no data and has no telemetry. Credentials stay in your environment and
+are sent only to your Argo CD instance. Full policy: [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 [Apache-2.0](LICENSE). Contributions welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
