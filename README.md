@@ -1,3 +1,5 @@
+![Argo CD GitOps Engineering, a community Kiro Power](assets/banner.png)
+
 # Argo CD GitOps Engineering — Kiro Power
 
 A Kiro Power that turns Kiro into a careful **GitOps engineer for Argo CD**. It inspects
