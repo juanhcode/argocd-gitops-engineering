@@ -95,6 +95,10 @@ These behaviours were observed against `argocd-mcp@0.9.0`:
    the full object.
 5. **Logs are a fixed tail.** `get_application_workload_logs` returns the last 100 lines with
    no follow and no previous-container logs.
+6. **A wrong container name is not an error.** `get_application_workload_logs` with a
+   container that does not exist returns `isError: false` and a single log line
+   `container <name> is not valid for pod <pod>`. Take the container name from the Pod
+   spec (`get_resources`) first, and never read that line as application output.
 
 ## 5. Evidence discipline
 
