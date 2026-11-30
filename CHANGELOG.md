@@ -6,6 +6,13 @@ All notable changes to this Power are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Playbook "Perpetual OutOfSync after a successful sync": detects a controller or
+  mutating webhook that keeps rewriting a field (HPA, CA injector, mesh injector, policy
+  mutations), tells it apart from normalization noise, manual drift and a changing Git
+  revision, and recommends a narrow `ignoreDifferences` rule in Git. Suggested by a reader
+  on AWS Builder Center.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

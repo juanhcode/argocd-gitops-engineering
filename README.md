@@ -20,7 +20,7 @@ It packages eight focused Skills with the official
 | | |
 |---|---|
 | **Read-only by default** | `MCP_READ_ONLY=true`, so the 5 write tools are not even registered |
-| **Evidence-first diagnostics** | 14 structured troubleshooting playbooks that separate *observed*, *inferred* and *unknown* |
+| **Evidence-first diagnostics** | 15 structured troubleshooting playbooks that separate *observed*, *inferred* and *unknown* |
 | **Honest boundaries** | Says what the Argo CD API cannot see (nodes, AWS, previous logs) and how to get it |
 | **Approval-gated writes** | A mandatory approval protocol, risk levels and change records |
 | **Verified tool inventory** | A capability matrix checked against `argocd-mcp@0.9.0` source and live behaviour |
@@ -33,7 +33,7 @@ It packages eight focused Skills with the official
 | `argocd-fundamentals` | GitOps mental model, status vocabulary, tool-result pitfalls, **response format**, routing |
 | `application-management` | List and inspect apps, AppProjects, clusters; gated create, update and delete |
 | `gitops-operations` | Sync policy, prune, self-heal, waves, hooks, rollback, promotion, Helm, Kustomize, ApplicationSets |
-| `deployment-troubleshooting` | Universal 8-step diagnostic workflow plus 14 scenario playbooks |
+| `deployment-troubleshooting` | Universal 8-step diagnostic workflow plus 15 scenario playbooks |
 | `kubernetes-observability` | Resource trees, events, logs, per-kind health interpretation |
 | `eks-integration` | EKS connectivity, IAM, access entries, ECR, VPC CNI, node groups (read-only AWS checks) |
 | `security-and-governance` | Approval protocol, risk levels, least-privilege RBAC, tokens, TLS, prompt injection |

@@ -19,7 +19,7 @@ apart, the remediation, and the risk. Always finish with the response format fro
 | Evidence | Likely cause |
 |---|---|
 | Manual sync policy, Git revision newer than last sync | Pending change, awaiting sync (normal) |
-| Live has fields the target lacks (replicas, annotations, `caBundle`) and they come back after sync | Controller or mutating webhook drift. Needs `ignoreDifferences` |
+| Live has fields the target lacks (replicas, annotations, `caBundle`) and they come back after sync | Controller or mutating webhook drift. See § Perpetual OutOfSync |
 | Target has a resource that live lacks | Missing resource (see below) or a failed apply |
 | `operationState.phase: Failed` | Failed sync (see below) |
 | Auto-sync enabled but no recent operation | Sync window deny (`get_appproject` → `syncWindows`), auto-sync disabled by error, or `selfHeal` off |
@@ -28,6 +28,65 @@ apart, the remediation, and the risk. Always finish with the response format fro
 **Remediate:** Sync (approval), add `ignoreDifferences` in Git, or fix the change in Git.
 **Risk:** Sync = Medium to High in prod (it applies all pending changes, not only the diff
 you looked at). Ignore rules = Low.
+
+---
+
+## Perpetual OutOfSync after a successful sync
+
+**Signals:** the last sync succeeded, yet the app is `OutOfSync` again on the **same Git
+revision**. With `selfHeal` on, Argo CD keeps re-syncing and the drift keeps coming back.
+Health is usually fine.
+
+**Gather**
+1. `get_application` → `status.operationState` (`phase: Succeeded`, `finishedAt`,
+   `syncResult.revision`), `status.sync.revision`, and `status.history`. Several history
+   entries for the **same revision** in a short time mean a self-heal loop.
+2. `get_application_managed_resources` filtered by `kind`/`name` → the `modified: true`
+   items. Compare `targetState` with `liveState` and list the exact fields that differ.
+3. If `liveState` includes `metadata.managedFields`, the `manager` that owns the drifting
+   field names the writer. If it does not, ask the user to run (read-only):
+   `kubectl get <kind> <name> -n <ns> --show-managed-fields -o yaml`.
+4. `get_application_events` for repeated sync or update events on that resource.
+
+**Discriminate**
+| Evidence | Likely cause |
+|---|---|
+| Same revision re-synced repeatedly; drifting field is not in Git (e.g. `spec.replicas` with an HPA, `caBundle` on a webhook or CRD, an injected annotation or label) | **Controller or mutating webhook owns the field** (HPA/KEDA, cert-manager CA injector, a mesh injector, a Kyverno or Gatekeeper mutation, an operator) |
+| Drifting field **is** in Git with a different value, and a controller resets it | Two owners for one field. Decide which one wins; usually remove the field from Git |
+| Only defaulted fields differ (`protocol: TCP`, empty `resources`, `imagePullPolicy`) | Normalization noise, not a writer. `ServerSideApply=true` or a narrow ignore rule |
+| Drift appeared once and stays until the next sync | Manual change (`kubectl edit`/`scale`). Ordinary drift, not this playbook |
+| `status.sync.revision` changes on every reconcile | Git keeps changing (CI bumps a tag or timestamp). Fix the pipeline, not the diff |
+
+**Confidence:** the MCP server gives a snapshot, not a diff history. Report the cause as
+**confirmed** only with evidence that the field returns after a sync: repeated history
+entries for one revision, or a `finishedAt` older than the live change. Otherwise present it
+as a ranked hypothesis and say what would confirm it.
+
+**Remediate** (always in Git, never through the API):
+- Add the narrowest `ignoreDifferences` rule to the Application manifest in Git: one `kind`
+  and one path (`jsonPointers` or `jqPathExpressions`), or `managedFieldsManagers` naming the
+  controller. Add `RespectIgnoreDifferences=true` to `syncOptions` so sync does not
+  overwrite the field either:
+  ```yaml
+  spec:
+    ignoreDifferences:
+      - group: admissionregistration.k8s.io
+        kind: MutatingWebhookConfiguration
+        name: my-webhook
+        jqPathExpressions: ['.webhooks[]?.clientConfig.caBundle']
+    syncPolicy:
+      syncOptions: [RespectIgnoreDifferences=true]
+  ```
+- For HPA-managed replicas, removing `spec.replicas` from the Git manifest is often cleaner
+  than ignoring it.
+- A rule that applies to every app belongs in `argocd-cm`
+  (`resource.customizations.ignoreDifferences.<group>_<kind>`), owned by the platform team.
+- **Never** use `update_application` to add the rule: the server strips `ignoreDifferences`
+  before the PUT (see the capability matrix).
+- Do not turn off `selfHeal` as the fix. That hides the loop and lets real drift through.
+
+**Risk:** Low for a narrow rule. A broad rule (a whole `kind`, or `/spec`) hides real
+drift on those fields, so keep the path as specific as the evidence allows.
 
 ---
 

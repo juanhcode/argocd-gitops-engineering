@@ -50,6 +50,8 @@ operationState.phase == Failed|Error?
   └─ yes → apply-time failure           → sync-and-config-failures.md (§ Failed sync / Conflicts)
 sync == OutOfSync and health Healthy?
   └─ yes → drift / pending change       → sync-and-config-failures.md (§ OutOfSync)
+     OutOfSync again right after a successful sync, same revision?
+       └─ yes → controller/webhook owns a field → sync-and-config-failures.md (§ Perpetual OutOfSync)
 health == Missing?                       → sync-and-config-failures.md (§ Missing resources)
 health == Degraded / Progressing?
   └─ find leaf Pod in resource tree → Status Reason:
@@ -62,7 +64,7 @@ health == Degraded / Progressing?
 
 Playbooks:
 - [references/sync-and-config-failures.md](references/sync-and-config-failures.md): OutOfSync,
-  failed sync, invalid manifests, repository authentication, Helm/Kustomize rendering,
+  perpetual OutOfSync after a successful sync, failed sync, invalid manifests, repository authentication, Helm/Kustomize rendering,
   resource conflicts, missing resources.
 - [references/workload-failures.md](references/workload-failures.md): Degraded, Progressing,
   ImagePullBackOff, CrashLoopBackOff, Pending, failed health checks, insufficient cluster
