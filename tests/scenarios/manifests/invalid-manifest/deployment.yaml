@@ -1,0 +1,17 @@
+# Scenario: invalid manifest — unknown field rejected by server-side validation.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: invalid
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: invalid }
+  template:
+    metadata:
+      labels: { app: invalid }
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27-alpine
+          imagePullPolicyy: IfNotPresent

@@ -1,0 +1,23 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Static validation (manifests, skills, links, tools, secrets)
+        run: node scripts/validate.mjs
+      - name: MCP smoke test against mock Argo CD (no real infrastructure)
+        run: node scripts/mcp-smoke-test.mjs

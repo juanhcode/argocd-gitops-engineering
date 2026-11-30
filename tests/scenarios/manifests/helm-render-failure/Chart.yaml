@@ -1,0 +1,4 @@
+apiVersion: v2
+name: render-failure
+description: Scenario chart that fails to render because a required value is missing.
+version: 0.1.0

@@ -1,0 +1,18 @@
+# Scenario: ImagePullBackOff — the tag does not exist.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: missing-image
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 120
+  selector:
+    matchLabels: { app: missing-image }
+  template:
+    metadata:
+      labels: { app: missing-image }
+    spec:
+      containers:
+        - name: app
+          image: nginx:0.0.0-does-not-exist
+          resources: { requests: { cpu: 10m, memory: 16Mi } }

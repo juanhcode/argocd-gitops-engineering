@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "argocd-gitops-engineering",
+  "version": "1.0.0",
+  "description": "Argo CD GitOps Engineering: inspect Argo CD environments, diagnose OutOfSync and Degraded applications, analyze Kubernetes workload health, and run approval-gated GitOps operations through the official Argo CD MCP server (read-only by default).",
+  "author": {
+    "name": "Juan Hoyos",
+    "url": "https://github.com/juanhcode"
+  },
+  "homepage": "https://github.com/juanhcode/argocd-gitops-engineering",
+  "repository": "https://github.com/juanhcode/argocd-gitops-engineering",
+  "license": "Apache-2.0",
+  "keywords": [
+    "argocd",
+    "argo cd",
+    "argo-cd",
+    "gitops",
+    "outofsync",
+    "out of sync",
+    "sync status",
+    "application health",
+    "degraded application",
+    "argocd sync",
+    "appproject",
+    "applicationset",
+    "sync wave",
+    "self-heal",
+    "imagepullbackoff",
+    "crashloopbackoff",
+    "pending pod",
+    "kubernetes deployment",
+    "helm",
+    "kustomize",
+    "eks gitops",
+    "rollback deployment"
+  ]
+}

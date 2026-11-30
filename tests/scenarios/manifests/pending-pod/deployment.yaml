@@ -1,0 +1,17 @@
+# Scenario: Pending pod / insufficient cluster resources.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: too-big
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: too-big }
+  template:
+    metadata:
+      labels: { app: too-big }
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27-alpine
+          resources: { requests: { cpu: "64", memory: 512Gi } }

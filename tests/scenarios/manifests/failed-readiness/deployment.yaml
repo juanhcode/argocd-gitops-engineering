@@ -1,0 +1,21 @@
+# Scenario: failed health checks — readiness probe on a wrong path.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-ready
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 120
+  selector:
+    matchLabels: { app: not-ready }
+  template:
+    metadata:
+      labels: { app: not-ready }
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27-alpine
+          readinessProbe:
+            httpGet: { path: /healthz-does-not-exist, port: 80 }
+            periodSeconds: 5
+          resources: { requests: { cpu: 10m, memory: 16Mi } }
