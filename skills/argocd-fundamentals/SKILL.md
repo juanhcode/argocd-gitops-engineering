@@ -87,7 +87,9 @@ These behaviours were observed against `argocd-mcp@0.9.0`:
    `list_applications` returns `{"items": [], "metadata": {"totalItems": 0}}`. Never
    report "there are no applications" from an empty list alone. Confirm with
    `get_application` on a known name or `list_clusters`, and if those return
-   `code: 16`, report an authentication problem.
+   `code: 16`, report an authentication problem. The fix is a new token in the
+   `ARGOCD_API_TOKEN` environment variable of the shell Kiro was started from, followed by
+   a Kiro restart. **Never suggest writing a token into `mcp.json` or any other file.**
 3. **`isError: true`** means the request never got a valid answer (missing base URL, network
    failure such as `fetch failed`, missing token for a non-default host).
 4. **`list_applications` returns a reduced view.** It includes `spec.source` but not

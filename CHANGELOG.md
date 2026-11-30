@@ -6,6 +6,18 @@ All notable changes to this Power are documented here. The format follows
 
 ## [Unreleased]
 
+## [Unreleased]
+
+### Fixed
+- Approval protocol: a request such as "just do it" made before the plan is shown, or the
+  client's tool-confirmation dialog, no longer counts as approval. No write tool, dry runs
+  included, is called in the same turn as the approval request. The rules also cover write
+  tools from other Argo CD MCP servers the user has configured. This came from a live Kiro
+  test, where the agent called `sync_application` without asking first.
+- An authentication failure now leads to "refresh the environment variable", never to
+  "write the token into `mcp.json`".
+- Documented that a wrong container name returns a fake log line, not an error.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added
